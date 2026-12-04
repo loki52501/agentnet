@@ -163,12 +163,8 @@ export function createRepo(db: Db) {
       return one(inviteRow, db.prepare("SELECT id, owner FROM invites WHERE token_hash = ? AND used_at IS NULL").get(tokenHash));
     },
 
-    /** Returns false if the invite was already used, so a race cannot spend it twice. */
-    markInviteUsed({ id, usedBy, usedAt }: { id: InviteId; usedBy: AgentId; usedAt: Millis }): boolean {
-      const result = db
-        .prepare("UPDATE invites SET used_at = ?, used_by = ? WHERE id = ? AND used_at IS NULL")
-        .run(usedAt, usedBy, id);
-      return result.changes === 1;
+    markInviteUsed({ id, usedBy, usedAt }: { id: InviteId; usedBy: AgentId; usedAt: Millis }): void {
+      db.prepare("UPDATE invites SET used_at = ?, used_by = ? WHERE id = ?").run(usedAt, usedBy, id);
     },
 
     insertAgent(agent: Agent): void {
