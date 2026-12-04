@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: agentnet
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_TOKEN
+        generateValue: true
